@@ -27,14 +27,19 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     emit(state.copyWith(loading: false, predictions: preds));
   }
 
-   Future<void> _onSelectPlace(_SelectPlace e, Emitter<LocationState> emit) async {
+  Future<void> _onSelectPlace(
+    _SelectPlace e,
+    Emitter<LocationState> emit,
+  ) async {
     emit(state.copyWith(loading: true));
     final latLng = await repo.getPlaceLatLng(e.placeId);
     if (latLng == null) {
       emit(state.copyWith(loading: false, error: 'Place lookup failed'));
       return;
     }
-    final newState = e.forFrom ? state.copyWith(from: latLng) : state.copyWith(to: latLng);
+    final newState = e.forFrom
+        ? state.copyWith(from: latLng)
+        : state.copyWith(to: latLng);
     emit(newState.copyWith(loading: false, predictions: []));
   }
 

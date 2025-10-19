@@ -1,9 +1,8 @@
 part of 'location_bloc.dart';
 
 @freezed
-abstract class LocationState with _$LocationState {
-
-   const factory LocationState({
+class LocationState with _$LocationState {
+  const factory LocationState({
     @Default([]) List<dynamic> predictions,
     LatLng? from,
     LatLng? to,
@@ -13,5 +12,4 @@ abstract class LocationState with _$LocationState {
   }) = _LocationState;
 
   factory LocationState.initial() => const LocationState();
-
 }

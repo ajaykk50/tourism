@@ -1,5 +1,3 @@
-
-
 import 'dart:convert';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -16,9 +14,9 @@ class LocationRepository {
   final http.Client _client;
 
   LocationRepository({required this.googleApiKey, http.Client? client})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
- /// Calls the Places Autocomplete web service
+  /// Calls the Places Autocomplete web service
   Future<List<PlacePrediction>> autocomplete(String input) async {
     final encoded = Uri.encodeQueryComponent(input);
     final url =
@@ -27,7 +25,6 @@ class LocationRepository {
     final json = jsonDecode(res.body);
 
     print("json.......................autocomplete${json.toString()}");
-
 
     if (json['status'] != 'OK') return [];
     final predictions = (json['predictions'] as List)
@@ -43,14 +40,17 @@ class LocationRepository {
     final res = await _client.get(Uri.parse(url));
     final json = jsonDecode(res.body);
 
-print("json.......................getPlaceLatLng${json.toString()}");
+    print("json.......................getPlaceLatLng${json.toString()}");
 
     if (json['status'] != 'OK') return null;
     final loc = json['result']['geometry']['location'];
-    return LatLng((loc['lat'] as num).toDouble(), (loc['lng'] as num).toDouble());
+    return LatLng(
+      (loc['lat'] as num).toDouble(),
+      (loc['lng'] as num).toDouble(),
+    );
   }
 
-   /// Calls Directions API (or Routes API) to get an encoded polyline between two points.
+  /// Calls Directions API (or Routes API) to get an encoded polyline between two points.
   /// We return the decoded LatLng list.
   // Future<List<LatLng>> getRoutePolyline(LatLng origin, LatLng destination) async {
   //   final originStr = '${origin.latitude},${origin.longitude}';
@@ -66,5 +66,4 @@ print("json.......................getPlaceLatLng${json.toString()}");
   //   final polylinePoints = PolylinePoints().decodePolyline(pointsEncoded);
   //   return polylinePoints.map((p) => LatLng(p.latitude, p.longitude)).toList();
   // }
-
 }

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:easyvisit/bloc/location/location_bloc.dart';
 import 'package:easyvisit/di/injector.dart';
 import 'package:easyvisit/repository/location_repository.dart';
-import 'package:easyvisit/screens/listItems_screen.dart';
+import 'package:easyvisit/screens/hotel_list_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -155,11 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const ListItemsScreen(),
-                            ),
-                          );
+                          _showFoodSpotDialog(context);
                         },
                         child: const Text('View Food Spots'),
                       ),
@@ -181,5 +177,54 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  void _showFoodSpotDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text(
+          "View Food Spots",
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        content: const Text("Where would you like to view food spots?"),
+        actions: [
+          TextButton.icon(
+            onPressed: () {
+              Navigator.pop(context);
+              // Navigate to or call BLoC for food spots at destination
+              _handleFoodSpotSelection(context, "destination");
+            },
+            icon: const Icon(Icons.location_on, color: Colors.red),
+            label: const Text("At Destination"),
+          ),
+          TextButton.icon(
+            onPressed: () {
+              Navigator.pop(context);
+              // Navigate to or call BLoC for route-based food spots
+              _handleFoodSpotSelection(context, "route");
+            },
+            icon: const Icon(Icons.alt_route, color: Colors.green),
+            label: const Text("From Start to End"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _handleFoodSpotSelection(BuildContext context, String type) {
+    if (type == "destination") {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => HotelListScreen(location: "Trivandrum"),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Showing food spots along route...")),
+      );
+      // TODO: Call Bloc event or navigate to a list screen
+    }
   }
 }
